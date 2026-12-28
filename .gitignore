@@ -1,0 +1,53 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# Build outputs
+target/
+build/
+dist/
+out/
+*.class
+*.jar
+*.war
+
+# Java logs and dumps
+*.log
+hs_err_pid*
+
+# Node / Frontend (future projects)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Python (future projects)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+application-local.yml
+secrets.*
+

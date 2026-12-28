@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Student Management REST API - Day 01",
+    "description": "Wipro Assignment 01: Spring Boot CRUD REST API for Student Management (in-memory ArrayList storage). Start the app on http://localhost:8080 before running requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Student (POST /students)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"marks\": 88.5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Creates a new student record. Expected status: 201 Created with Location header and generated studentId."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get All Students (GET /students)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Returns all students currently stored in memory. Expected status: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Student By ID (GET /students/{id})",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Retrieves a single student by ID. Expected status: 200 OK if found, 404 Not Found if missing."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update Student (PUT /students/{id})",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"AI and Data Science\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"marks\": 94.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Updates an existing student record. Expected status: 200 OK if updated, 404 Not Found if missing, 409 Conflict if email belongs to another student."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete Student (DELETE /students/{id})",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Deletes a student by ID. Expected status: 200 OK with confirmation JSON, or 404 Not Found if missing."
+      },
+      "response": []
+    }
+  ]
+}
+
