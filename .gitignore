@@ -28,10 +28,12 @@ out/
 *.log
 hs_err_pid*
 
-# Node / Frontend (future projects)
+# Node / Frontend
 node_modules/
 npm-debug.log*
 yarn-error.log*
+.angular/cache/
+.vite/
 
 # Python (future projects)
 .venv/

@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "Student Management REST API - Day 01 (H2 + JPA)",
+    "description": "Wipro Assignment 01: Spring Boot CRUD REST API backed by H2 in-memory database and Spring Data JPA. Start the app on http://localhost:8080 and inspect records at http://localhost:8080/h2-console.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Student (POST /students)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"marks\": 88.5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Creates a new student record in H2. Expected status: 201 Created with Location header and DB-generated studentId."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get All Students (GET /students)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Returns all students stored in the H2 STUDENTS table. Expected status: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Student By ID (GET /students/{id})",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Retrieves a single student by ID from H2. Expected status: 200 OK if found, 404 Not Found if missing."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update Student (PUT /students/{id})",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"ECE\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"marks\": 94.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Updates an existing student record in H2 while preserving studentId. Expected status: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete Student (DELETE /students/{id})",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        },
+        "description": "Deletes a student by ID from H2. Expected status: 200 OK with confirmation JSON, or 404 Not Found if missing."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Duplicate Email (POST /students -> 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Duplicate Student\",\n  \"department\": \"ECE\",\n  \"email\": \"AARAV.SHARMA@EXAMPLE.COM\",\n  \"marks\": 75.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Tests case-insensitive duplicate email prevention. Run while Aarav Sharma exists. Expected status: 409 Conflict."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Invalid Student Data (POST /students -> 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"\",\n  \"email\": \"not-an-email\",\n  \"marks\": 120.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Tests Jakarta Bean Validation constraints (blank fields, invalid email, marks > 100). Expected status: 400 Bad Request."
+      },
+      "response": []
+    },
+    {
+      "name": "8. Student Not Found (GET /students/999 -> 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        },
+        "description": "Requests a nonexistent student ID. Expected status: 404 Not Found."
+      },
+      "response": []
+    }
+  ]
+}
