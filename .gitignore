@@ -52,4 +52,6 @@ __pycache__/
 application-local.properties
 application-local.yml
 secrets.*
+Capstone-Project/logs/
+Capstone-Project/.hms-pids.json
 
