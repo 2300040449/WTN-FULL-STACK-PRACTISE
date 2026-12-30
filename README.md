@@ -297,6 +297,6 @@ In addition to the Hospital Management System capstone, this repository contains
 
 ## Author
 
-**Developed by:** B. Bhanu Teja Bheemavaram  
+**Developed by:** Bhanu Teja Bheemavaram  
 **GitHub:** https://github.com/2300040449  
 *Wipro TalentNext Full Stack Development Capstone Project*
