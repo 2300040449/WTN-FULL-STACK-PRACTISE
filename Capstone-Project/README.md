@@ -1,5 +1,11 @@
 # Hospital Management System (HMS) — Wipro TalentNext Capstone
 
+### Live Demo — Public Cloud Deployment (Azure HTTPS)
+- **Live Website:** https://hms-wtn-2300040449.indiasouthcentral.cloudapp.azure.com
+- **Hosting:** Microsoft Azure for Students (`Standard_B2ms`, 2 vCPUs, 8 GB RAM, Ubuntu 24.04 LTS, `indiasouthcentral`, Caddy automatic Let's Encrypt TLS).
+- **Verified Cloud Status:** **12/12** Docker containers UP (`~3.3 GiB / 7.7 GiB` RAM used), **7/7** Eureka registrations `UP`, live HTTPS E2E checks passed (`200` `/login`, `401` missing JWT, `201` register, `200` login/`me`/`departments`/`notifications`, `403` cross-user access).
+- **Cloud Guide:** [documentation/CLOUD-DEPLOYMENT.md](documentation/CLOUD-DEPLOYMENT.md)
+
 ## Architecture
 `React + TypeScript Frontend (:5173)` → `Spring Cloud Gateway (:8080)` → `6 Microservices` → `MySQL 8.4 (6 isolated schemas)` + `Apache Kafka 3.9 (:9092)` + `Eureka (:8761)`
 

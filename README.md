@@ -1,6 +1,11 @@
 # WTN Full Stack Practice (Wipro TalentNext)
 
-A clean, logically classified repository containing the complete **Wipro TalentNext Full Stack Development** hands-on lab exercises organized into **Backend**, **Frontend**, and the integrated **Capstone-Project (`Campus360`)**.
+### Live Demo — Hospital Management System (Azure Cloud HTTPS)
+- **Live Website:** https://hms-wtn-2300040449.indiasouthcentral.cloudapp.azure.com
+- **Hosted On:** Microsoft Azure for Students (`Standard_B2ms`, 2 vCPUs, 8 GB RAM, `indiasouthcentral`) — full Docker Compose stack (React/Nginx, Caddy TLS, API Gateway, Eureka, 6 Spring Boot microservices, MySQL 8.4, Apache Kafka 3.9.0).
+- **Deployment Docs:** [Capstone-Project/documentation/CLOUD-DEPLOYMENT.md](Capstone-Project/documentation/CLOUD-DEPLOYMENT.md)
+
+A clean, logically classified repository containing the complete **Wipro TalentNext Full Stack Development** hands-on lab exercises organized into **Backend**, **Frontend**, and the integrated **Capstone-Project (Hospital Management System)**.
 
 ---
 
